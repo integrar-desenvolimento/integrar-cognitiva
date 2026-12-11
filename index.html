@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrar Cognitiva</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f8;
+    color: #263b48;
+}
+
+header {
+    background: #153d4b;
+    color: white;
+    padding: 28px 7%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.symbol {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #55c4b2;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    color: #55c4b2;
+}
+
+.logo h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #b8d5d9;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.welcome {
+    margin-bottom: 35px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+    color: #153d4b;
+}
+
+.welcome p {
+    color: #647780;
+    line-height: 1.6;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+    color: #153d4b;
+    font-size: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    border-top: 4px solid #55b9ae;
+}
+
+.card .icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #153d4b;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #71818a;
+    margin-bottom: 18px;
+}
+
+button {
+    background: #1c6872;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #55a99e;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.panel p {
+    color: #647780;
+    line-height: 1.7;
+}
+
+footer {
+    background: #153d4b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+#detalhes {
+    display: none;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    .logo h1 {font-size: 20px;}
+    .welcome h2 {font-size: 23px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="symbol">✳</div>
+        <div>
+            <h1>INTEGRAR COGNITIVA</h1>
+            <p>DESENVOLVIMENTO • INTERVENÇÃO • REABILITAÇÃO</p>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Bem-vindo à Integrar Cognitiva!</h2>
+        <p>
+        Um ambiente de recursos terapêuticos digitais
+        desenvolvido para apoiar o desenvolvimento humano,
+        a estimulação e a reabilitação cognitiva.
+        </p>
+    </section>
+
+    <h2 class="section-title">Nossos núcleos de atendimento</h2>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="icon">🧩</div>
+            <h3>Desenvolvimento Infantil</h3>
+            <p>
+            Atenção, memória, linguagem, percepção,
+            raciocínio e habilidades cognitivas.
+            </p>
+            <button onclick="abrir('infantil')">Acessar núcleo</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Desenvolvimento do Adolescente</h3>
+            <p>
+            Planejamento, organização, autonomia,
+            funções executivas e raciocínio.
+            </p>
+            <button onclick="abrir('adolescente')">Acessar núcleo</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌿</div>
+            <h3>Adultos e Reabilitação</h3>
+            <p>
+            Estimulação cognitiva, memória, atenção,
+            linguagem e cognição funcional.
+            </p>
+            <button onclick="abrir('adulto')">Acessar núcleo</button>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2 class="section-title">Biblioteca Cognitiva</h2>
+        <p>
+        Um espaço para reunir atividades digitais organizadas
+        por habilidades cognitivas, objetivos terapêuticos
+        e níveis de complexidade.
+        </p>
+        <br>
+        <button onclick="abrir('biblioteca')">
+        Acessar biblioteca
+        </button>
+    </section>
+
+    <section class="panel" id="detalhes">
+        <h2 id="titulo"></h2>
+        <br>
+        <p id="descricao"></p>
+        <br>
+        <button onclick="fechar()">Voltar ao início</button>
+    </section>
+
+</main>
+
+<footer>
+    INTEGRAR ESPAÇO MULTITERAPÊUTICO
+    <br><br>
+    Uma tecnologia a serviço do desenvolvimento humano.
+</footer>
+
+<script>
+function abrir(tipo) {
+
+const conteudos = {
+infantil: [
+"Desenvolvimento Infantil",
+"Atividades de atenção, memória, linguagem, percepção, associação, pareamento, sequências e raciocínio lógico."
+],
+
+adolescente: [
+"Desenvolvimento do Adolescente",
+"Atividades de planejamento, organização, flexibilidade cognitiva, controle inibitório, memória de trabalho e resolução de problemas."
+],
+
+adulto: [
+"Adultos e Reabilitação",
+"Atividades de estimulação e reabilitação cognitiva envolvendo atenção, memória, linguagem, orientação e funcionalidade."
+],
+
+biblioteca: [
+"Biblioteca Cognitiva",
+"Em breve: biblioteca de atividades digitais interativas, com objetivos terapêuticos e diferentes níveis de dificuldade."
+]
+};
+
+document.getElementById("titulo").innerText =
+conteudos[tipo][0];
+
+document.getElementById("descricao").innerText =
+conteudos[tipo][1];
+
+document.getElementById("detalhes").style.display = "block";
+
+document.getElementById("detalhes").scrollIntoView({
+behavior: "smooth"
+});
+}
+
+function fechar() {
+document.getElementById("detalhes").style.display = "none";
+}
+</script>
+
+</body>
+</html>
