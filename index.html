@@ -291,5 +291,126 @@ document.getElementById("detalhes").style.display = "none";
 }
 </script>
 
+<!-- ATIVIDADE: MEMÓRIA VISUAL -->
+<section id="memoria-visual" class="atividade" style="display:none; padding:20px;">
+
+  <h2>MEMÓRIA VISUAL</h2>
+  <p>Observe as figuras, memorize a sequência e depois escolha na mesma ordem.</p>
+
+  <label>Nome do paciente:</label>
+  <input type="text" id="nomePaciente" placeholder="Digite o nome">
+
+  <br><br>
+
+  <label>Nível de dificuldade:</label>
+  <select id="nivelMemoria">
+    <option value="3">Nível 1 - Fácil</option>
+    <option value="4">Nível 2 - Intermediário</option>
+    <option value="5">Nível 3 - Difícil</option>
+  </select>
+
+  <br><br>
+
+  <button onclick="iniciarMemoria()">Iniciar atividade</button>
+
+  <h3 id="instrucaoMemoria">Clique em iniciar para começar.</h3>
+
+  <div id="figurasMemoria" style="font-size:55px; margin:20px;"></div>
+
+  <div id="opcoesMemoria" style="font-size:45px; display:flex; flex-wrap:wrap; gap:15px;"></div>
+
+  <h3 id="resultadoMemoria"></h3>
+
+  <button onclick="reiniciarMemoria()">Recomeçar</button>
+
+</section>
+
+<script>
+const figurasDisponiveis = ["🐶","🐱","🐸","🦋","🍎","🚗","⭐","🌻","🐠","⚽"];
+let sequenciaMemoria = [];
+let respostaMemoria = [];
+let pontosMemoria = 0;
+
+function iniciarMemoria() {
+  const nivel = Number(document.getElementById("nivelMemoria").value);
+
+  sequenciaMemoria = [];
+  respostaMemoria = [];
+  pontosMemoria = 0;
+
+  const embaralhadas = [...figurasDisponiveis]
+    .sort(() => Math.random() - 0.5);
+
+  sequenciaMemoria = embaralhadas.slice(0, nivel);
+
+  document.getElementById("resultadoMemoria").innerText = "";
+  document.getElementById("opcoesMemoria").innerHTML = "";
+  document.getElementById("instrucaoMemoria").innerText =
+    "Memorize a sequência!";
+
+  document.getElementById("figurasMemoria").innerText =
+    sequenciaMemoria.join(" ");
+
+  setTimeout(() => {
+    document.getElementById("figurasMemoria").innerText = "";
+    document.getElementById("instrucaoMemoria").innerText =
+      "Agora selecione as figuras na mesma ordem!";
+
+    mostrarOpcoes();
+  }, 4000);
+}
+
+function mostrarOpcoes() {
+  const opcoes = [...sequenciaMemoria]
+    .sort(() => Math.random() - 0.5);
+
+  const area = document.getElementById("opcoesMemoria");
+  area.innerHTML = "";
+
+  opcoes.forEach(figura => {
+    const botao = document.createElement("button");
+    botao.innerText = figura;
+    botao.style.fontSize = "35px";
+    botao.style.padding = "12px";
+    botao.onclick = () => selecionarFigura(figura, botao);
+    area.appendChild(botao);
+  });
+}
+
+function selecionarFigura(figura, botao) {
+  if (respostaMemoria.length >= sequenciaMemoria.length) return;
+
+  respostaMemoria.push(figura);
+  botao.disabled = true;
+
+  const indice = respostaMemoria.length - 1;
+
+  if (figura === sequenciaMemoria[indice]) {
+    pontosMemoria++;
+  }
+
+  if (respostaMemoria.length === sequenciaMemoria.length) {
+    finalizarMemoria();
+  }
+}
+
+function finalizarMemoria() {
+  document.getElementById("instrucaoMemoria").innerText =
+    "Atividade concluída!";
+
+  document.getElementById("resultadoMemoria").innerText =
+    "Pontuação: " + pontosMemoria + " de " +
+    sequenciaMemoria.length;
+}
+
+function reiniciarMemoria() {
+  document.getElementById("figurasMemoria").innerHTML = "";
+  document.getElementById("opcoesMemoria").innerHTML = "";
+  document.getElementById("resultadoMemoria").innerHTML = "";
+  document.getElementById("instrucaoMemoria").innerText =
+    "Clique em iniciar para começar.";
+  respostaMemoria = [];
+}
+</script>
 </body>
 </html>
