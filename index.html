@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Integrar Cognitiva</title>
+
+<title>INTEGRAR COGNITIVA</title>
 
 <style>
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -14,403 +17,975 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7f8;
-    color: #263b48;
+    background: #f3f5f8;
+    color: #263445;
 }
 
 header {
-    background: #153d4b;
+    background: #173b4d;
     color: white;
-    padding: 28px 7%;
+    padding: 25px;
+    text-align: center;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.symbol {
-    width: 48px;
-    height: 48px;
-    border: 2px solid #55c4b2;
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    color: #55c4b2;
-}
-
-.logo h1 {
-    font-size: 25px;
+header h1 {
+    font-size: 28px;
     letter-spacing: 2px;
 }
 
-.logo p {
-    font-size: 11px;
-    color: #b8d5d9;
-    margin-top: 5px;
-    letter-spacing: 1px;
+header p {
+    margin-top: 8px;
+    font-size: 14px;
 }
 
-main {
-    max-width: 1150px;
-    margin: auto;
-    padding: 35px 20px;
-}
-
-.welcome {
-    margin-bottom: 35px;
-}
-
-.welcome h2 {
-    font-size: 27px;
-    margin-bottom: 10px;
-    color: #153d4b;
-}
-
-.welcome p {
-    color: #647780;
-    line-height: 1.6;
-}
-
-.section-title {
-    margin: 30px 0 18px;
-    color: #153d4b;
-    font-size: 20px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 20px;
 }
 
 .card {
     background: white;
     border-radius: 15px;
     padding: 25px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
-    border-top: 4px solid #55b9ae;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
-.card .icon {
-    font-size: 32px;
+h2 {
+    color: #173b4d;
     margin-bottom: 15px;
 }
 
-.card h3 {
-    color: #153d4b;
-    margin-bottom: 10px;
+h3 {
+    margin-bottom: 15px;
 }
 
-.card p {
-    font-size: 14px;
-    line-height: 1.5;
-    color: #71818a;
-    margin-bottom: 18px;
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd4dc;
+    border-radius: 8px;
+    margin: 10px 0 18px;
+    font-size: 16px;
 }
 
 button {
-    background: #1c6872;
     border: none;
-    padding: 11px 18px;
     border-radius: 8px;
-    color: white;
+    padding: 13px 20px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
 button:hover {
-    background: #55a99e;
+    opacity: 0.85;
+    transform: translateY(-1px);
 }
 
-.panel {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    margin-top: 30px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+.primary {
+    background: #197b83;
+    color: white;
 }
 
-.panel p {
-    color: #647780;
+.secondary {
+    background: #e7eef1;
+    color: #173b4d;
+}
+
+.danger {
+    background: #b94b4b;
+    color: white;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.level {
+    padding: 20px 10px;
+    background: #eaf1f3;
+    color: #173b4d;
+    border: 2px solid transparent;
+}
+
+.level.selected {
+    border-color: #197b83;
+    background: #d9eeee;
+}
+
+.level small {
+    display: block;
+    margin-top: 8px;
+    font-weight: normal;
+}
+
+.instructions {
     line-height: 1.7;
+    color: #52616c;
+}
+
+.game-area {
+    text-align: center;
+    min-height: 180px;
+    padding: 20px 0;
+}
+
+.stimuli {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stimulus {
+    width: 95px;
+    height: 95px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: #f1f4f6;
+    border: 2px solid #dce3e8;
+}
+
+.stimulus.choice {
+    cursor: pointer;
+}
+
+.stimulus.choice:hover {
+    border-color: #197b83;
+    background: #e4f2f2;
+}
+
+.stimulus.selected {
+    border: 3px solid #197b83;
+    background: #d8eeee;
+}
+
+.stimulus.correct {
+    border-color: #31965e;
+    background: #e0f5e8;
+}
+
+.stimulus.wrong {
+    border-color: #d35b5b;
+    background: #fce6e6;
+}
+
+.status {
+    font-size: 17px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.score {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    text-align: center;
+}
+
+.score div {
+    background: #edf3f5;
+    border-radius: 10px;
+    padding: 15px;
+    flex: 1;
+}
+
+.score strong {
+    display: block;
+    font-size: 24px;
+    color: #197b83;
+    margin-top: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.history-item {
+    border-bottom: 1px solid #e1e6ea;
+    padding: 13px 0;
+    line-height: 1.6;
 }
 
 footer {
-    background: #153d4b;
-    color: white;
     text-align: center;
     padding: 25px;
-    margin-top: 40px;
+    color: #71808a;
     font-size: 13px;
 }
 
-#detalhes {
-    display: none;
-    margin-top: 25px;
+@media(max-width:600px) {
+
+    .levels {
+        grid-template-columns: 1fr;
+    }
+
+    .stimulus {
+        width: 75px;
+        height: 75px;
+        font-size: 38px;
+    }
+
+    .score {
+        flex-direction: column;
+    }
+
 }
 
-@media(max-width:600px) {
-    .logo h1 {font-size: 20px;}
-    .welcome h2 {font-size: 23px;}
-}
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">
-        <div class="symbol">✳</div>
-        <div>
-            <h1>INTEGRAR COGNITIVA</h1>
-            <p>DESENVOLVIMENTO • INTERVENÇÃO • REABILITAÇÃO</p>
-        </div>
-    </div>
+
+<h1>INTEGRAR COGNITIVA</h1>
+
+<p>Estimulação cognitiva e desenvolvimento de habilidades</p>
+
 </header>
 
-<main>
+<main class="container">
 
-    <section class="welcome">
-        <h2>Bem-vindo à Integrar Cognitiva!</h2>
-        <p>
-        Um ambiente de recursos terapêuticos digitais
-        desenvolvido para apoiar o desenvolvimento humano,
-        a estimulação e a reabilitação cognitiva.
-        </p>
-    </section>
+<section class="card">
 
-    <h2 class="section-title">Nossos núcleos de atendimento</h2>
+<h2>MEMÓRIA VISUAL</h2>
 
-    <section class="cards">
+<p class="instructions">
 
-        <div class="card">
-            <div class="icon">🧩</div>
-            <h3>Desenvolvimento Infantil</h3>
-            <p>
-            Atenção, memória, linguagem, percepção,
-            raciocínio e habilidades cognitivas.
-            </p>
-            <button onclick="abrir('infantil')">Acessar núcleo</button>
-        </div>
+Esta atividade estimula a memória visual, a atenção,
+a percepção e a capacidade de retenção de informações.
 
-        <div class="card">
-            <div class="icon">🧠</div>
-            <h3>Desenvolvimento do Adolescente</h3>
-            <p>
-            Planejamento, organização, autonomia,
-            funções executivas e raciocínio.
-            </p>
-            <button onclick="abrir('adolescente')">Acessar núcleo</button>
-        </div>
+Observe os estímulos apresentados.
+Depois, selecione as figuras na mesma ordem em que apareceram.
 
-        <div class="card">
-            <div class="icon">🌿</div>
-            <h3>Adultos e Reabilitação</h3>
-            <p>
-            Estimulação cognitiva, memória, atenção,
-            linguagem e cognição funcional.
-            </p>
-            <button onclick="abrir('adulto')">Acessar núcleo</button>
-        </div>
-
-    </section>
-
-    <section class="panel">
-        <h2 class="section-title">Biblioteca Cognitiva</h2>
-        <p>
-        Um espaço para reunir atividades digitais organizadas
-        por habilidades cognitivas, objetivos terapêuticos
-        e níveis de complexidade.
-        </p>
-        <br>
-        <button onclick="abrir('biblioteca')">
-        Acessar biblioteca
-        </button>
-    </section>
-
-    <section class="panel" id="detalhes">
-        <h2 id="titulo"></h2>
-        <br>
-        <p id="descricao"></p>
-        <br>
-        <button onclick="fechar()">Voltar ao início</button>
-    </section>
-
-</main>
-
-<footer>
-    INTEGRAR ESPAÇO MULTITERAPÊUTICO
-    <br><br>
-    Uma tecnologia a serviço do desenvolvimento humano.
-</footer>
-
-<script>
-function abrir(tipo) {
-
-const conteudos = {
-infantil: [
-"Desenvolvimento Infantil",
-"Atividades de atenção, memória, linguagem, percepção, associação, pareamento, sequências e raciocínio lógico."
-],
-
-adolescente: [
-"Desenvolvimento do Adolescente",
-"Atividades de planejamento, organização, flexibilidade cognitiva, controle inibitório, memória de trabalho e resolução de problemas."
-],
-
-adulto: [
-"Adultos e Reabilitação",
-"Atividades de estimulação e reabilitação cognitiva envolvendo atenção, memória, linguagem, orientação e funcionalidade."
-],
-
-biblioteca: [
-"Biblioteca Cognitiva",
-"Em breve: biblioteca de atividades digitais interativas, com objetivos terapêuticos e diferentes níveis de dificuldade."
-]
-};
-
-document.getElementById("titulo").innerText =
-conteudos[tipo][0];
-
-document.getElementById("descricao").innerText =
-conteudos[tipo][1];
-
-document.getElementById("detalhes").style.display = "block";
-
-document.getElementById("detalhes").scrollIntoView({
-behavior: "smooth"
-});
-}
-
-function fechar() {
-document.getElementById("detalhes").style.display = "none";
-}
-</script>
-
-<!-- ATIVIDADE: MEMÓRIA VISUAL -->
-<section id="memoria-visual" class="atividade" style="display:none; padding:20px;">
-
-  <h2>MEMÓRIA VISUAL</h2>
-  <p>Observe as figuras, memorize a sequência e depois escolha na mesma ordem.</p>
-
-  <label>Nome do paciente:</label>
-  <input type="text" id="nomePaciente" placeholder="Digite o nome">
-
-  <br><br>
-
-  <label>Nível de dificuldade:</label>
-  <select id="nivelMemoria">
-    <option value="3">Nível 1 - Fácil</option>
-    <option value="4">Nível 2 - Intermediário</option>
-    <option value="5">Nível 3 - Difícil</option>
-  </select>
-
-  <br><br>
-
-  <button onclick="iniciarMemoria()">Iniciar atividade</button>
-
-  <h3 id="instrucaoMemoria">Clique em iniciar para começar.</h3>
-
-  <div id="figurasMemoria" style="font-size:55px; margin:20px;"></div>
-
-  <div id="opcoesMemoria" style="font-size:45px; display:flex; flex-wrap:wrap; gap:15px;"></div>
-
-  <h3 id="resultadoMemoria"></h3>
-
-  <button onclick="reiniciarMemoria()">Recomeçar</button>
+</p>
 
 </section>
 
+
+<section class="card">
+
+<h3>Identificação do paciente</h3>
+
+<input
+type="text"
+id="patient"
+placeholder="Digite o nome do paciente"
+>
+
+<h3>Escolha o nível de dificuldade</h3>
+
+<div class="levels">
+
+<button class="level selected"
+onclick="selectLevel(1,this)">
+
+NÍVEL 1
+
+<small>Fácil — 3 figuras</small>
+
+</button>
+
+<button class="level"
+onclick="selectLevel(2,this)">
+
+NÍVEL 2
+
+<small>Intermediário — 4 figuras</small>
+
+</button>
+
+<button class="level"
+onclick="selectLevel(3,this)">
+
+NÍVEL 3
+
+<small>Avançado — 5 figuras</small>
+
+</button>
+
+</div>
+
+<br>
+
+<button class="primary" onclick="startGame()">
+
+INICIAR ATIVIDADE
+
+</button>
+
+</section>
+
+
+<section class="card hidden" id="game">
+
+<div class="score">
+
+<div>
+Rodada
+<strong id="round">1/5</strong>
+</div>
+
+<div>
+Pontuação
+<strong id="points">0</strong>
+</div>
+
+<div>
+Nível
+<strong id="currentLevel">1</strong>
+</div>
+
+</div>
+
+<div class="game-area">
+
+<h2 id="instruction">Observe as figuras!</h2>
+
+<p id="timer" class="status"></p>
+
+<div class="stimuli" id="stimuli"></div>
+
+<p id="feedback" class="status"></p>
+
+<div id="controls">
+
+<button class="primary hidden"
+id="submitAnswer"
+onclick="checkAnswer()">
+
+CONFIRMAR RESPOSTA
+
+</button>
+
+<button class="secondary hidden"
+id="nextRound"
+onclick="nextRound()">
+
+PRÓXIMA RODADA
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="card hidden" id="result">
+
+<h2>RESULTADO DA ATIVIDADE</h2>
+
+<div class="score">
+
+<div>
+Acertos
+<strong id="finalCorrect">0</strong>
+</div>
+
+<div>
+Pontuação
+<strong id="finalPoints">0</strong>
+</div>
+
+<div>
+Desempenho
+<strong id="percentage">0%</strong>
+</div>
+
+</div>
+
+<br>
+
+<p id="resultMessage"></p>
+
+<br>
+
+<button class="primary" onclick="restartGame()">
+
+NOVA ATIVIDADE
+
+</button>
+
+</section>
+
+
+<section class="card">
+
+<h2>HISTÓRICO DE RESULTADOS</h2>
+
+<div id="history">
+
+<p>Nenhum resultado registrado.</p>
+
+</div>
+
+<br>
+
+<button class="danger" onclick="clearHistory()">
+
+LIMPAR HISTÓRICO
+
+</button>
+
+</section>
+
+</main>
+
+
+<footer>
+
+INTEGRAR ESPAÇO MULTITERAPÊUTICO
+
+<br>
+
+INTEGRAR COGNITIVA
+
+</footer>
+
+
 <script>
-const figurasDisponiveis = ["🐶","🐱","🐸","🦋","🍎","🚗","⭐","🌻","🐠","⚽"];
-let sequenciaMemoria = [];
-let respostaMemoria = [];
-let pontosMemoria = 0;
 
-function iniciarMemoria() {
-  const nivel = Number(document.getElementById("nivelMemoria").value);
+// CONFIGURAÇÕES
 
-  sequenciaMemoria = [];
-  respostaMemoria = [];
-  pontosMemoria = 0;
+let level = 1;
 
-  const embaralhadas = [...figurasDisponiveis]
-    .sort(() => Math.random() - 0.5);
+let roundNumber = 1;
 
-  sequenciaMemoria = embaralhadas.slice(0, nivel);
+let points = 0;
 
-  document.getElementById("resultadoMemoria").innerText = "";
-  document.getElementById("opcoesMemoria").innerHTML = "";
-  document.getElementById("instrucaoMemoria").innerText =
-    "Memorize a sequência!";
+let correctAnswers = 0;
 
-  document.getElementById("figurasMemoria").innerText =
-    sequenciaMemoria.join(" ");
+let sequence = [];
 
-  setTimeout(() => {
-    document.getElementById("figurasMemoria").innerText = "";
-    document.getElementById("instrucaoMemoria").innerText =
-      "Agora selecione as figuras na mesma ordem!";
+let selectedAnswers = [];
 
-    mostrarOpcoes();
-  }, 4000);
+let currentOptions = [];
+
+let answered = false;
+
+let timerInterval;
+
+
+// ESTÍMULOS VISUAIS
+
+const symbols = [
+
+{icon:"🍎", name:"Maçã"},
+{icon:"🐶", name:"Cachorro"},
+{icon:"⭐", name:"Estrela"},
+{icon:"🚗", name:"Carro"},
+{icon:"🐟", name:"Peixe"},
+{icon:"🌸", name:"Flor"},
+{icon:"☀️", name:"Sol"},
+{icon:"🎈", name:"Bexiga"},
+{icon:"⚽", name:"Bola"},
+{icon:"🍌", name:"Banana"},
+{icon:"🦋", name:"Borboleta"},
+{icon:"🏠", name:"Casa"},
+{icon:"🌳", name:"Árvore"},
+{icon:"🚲", name:"Bicicleta"},
+{icon:"🐱", name:"Gato"}
+];
+
+
+// SELEÇÃO DE NÍVEL
+
+function selectLevel(value,button) {
+
+level = value;
+
+document.querySelectorAll(".level").forEach(
+b => b.classList.remove("selected")
+);
+
+button.classList.add("selected");
+
 }
 
-function mostrarOpcoes() {
-  const opcoes = [...sequenciaMemoria]
-    .sort(() => Math.random() - 0.5);
 
-  const area = document.getElementById("opcoesMemoria");
-  area.innerHTML = "";
+// QUANTIDADE DE FIGURAS
 
-  opcoes.forEach(figura => {
-    const botao = document.createElement("button");
-    botao.innerText = figura;
-    botao.style.fontSize = "35px";
-    botao.style.padding = "12px";
-    botao.onclick = () => selecionarFigura(figura, botao);
-    area.appendChild(botao);
-  });
+function getQuantity() {
+
+return level + 2;
+
 }
 
-function selecionarFigura(figura, botao) {
-  if (respostaMemoria.length >= sequenciaMemoria.length) return;
 
-  respostaMemoria.push(figura);
-  botao.disabled = true;
+// INICIAR JOGO
 
-  const indice = respostaMemoria.length - 1;
+function startGame() {
 
-  if (figura === sequenciaMemoria[indice]) {
-    pontosMemoria++;
-  }
+const patient = document.getElementById("patient").value.trim();
 
-  if (respostaMemoria.length === sequenciaMemoria.length) {
-    finalizarMemoria();
-  }
+if(!patient) {
+
+alert("Digite o nome do paciente.");
+
+return;
+
 }
 
-function finalizarMemoria() {
-  document.getElementById("instrucaoMemoria").innerText =
-    "Atividade concluída!";
+roundNumber = 1;
 
-  document.getElementById("resultadoMemoria").innerText =
-    "Pontuação: " + pontosMemoria + " de " +
-    sequenciaMemoria.length;
+points = 0;
+
+correctAnswers = 0;
+
+document.getElementById("game").classList.remove("hidden");
+
+document.getElementById("result").classList.add("hidden");
+
+document.getElementById("points").textContent = points;
+
+document.getElementById("currentLevel").textContent = level;
+
+startRound();
+
 }
 
-function reiniciarMemoria() {
-  document.getElementById("figurasMemoria").innerHTML = "";
-  document.getElementById("opcoesMemoria").innerHTML = "";
-  document.getElementById("resultadoMemoria").innerHTML = "";
-  document.getElementById("instrucaoMemoria").innerText =
-    "Clique em iniciar para começar.";
-  respostaMemoria = [];
+
+// INICIAR RODADA
+
+function startRound() {
+
+answered = false;
+
+selectedAnswers = [];
+
+sequence = [];
+
+currentOptions = [];
+
+const quantity = getQuantity();
+
+while(sequence.length < quantity) {
+
+const random = symbols[
+Math.floor(Math.random() * symbols.length)
+];
+
+if(!sequence.includes(random)) {
+
+sequence.push(random);
+
 }
+
+}
+
+currentOptions = [...sequence];
+
+document.getElementById("round").textContent =
+roundNumber + "/5";
+
+document.getElementById("instruction").textContent =
+"Observe e memorize as figuras!";
+
+document.getElementById("feedback").textContent = "";
+
+document.getElementById("submitAnswer").classList.add("hidden");
+
+document.getElementById("nextRound").classList.add("hidden");
+
+showStimuli();
+
+}
+
+
+// MOSTRAR ESTÍMULOS
+
+function showStimuli() {
+
+const area = document.getElementById("stimuli");
+
+area.innerHTML = "";
+
+sequence.forEach(item => {
+
+const div = document.createElement("div");
+
+div.className = "stimulus";
+
+div.textContent = item.icon;
+
+area.appendChild(div);
+
+});
+
+let seconds = level === 1 ? 5 : level === 2 ? 4 : 3;
+
+document.getElementById("timer").textContent =
+"Memorize: " + seconds + " segundos";
+
+timerInterval = setInterval(() => {
+
+seconds--;
+
+document.getElementById("timer").textContent =
+"Memorize: " + seconds + " segundos";
+
+if(seconds <= 0) {
+
+clearInterval(timerInterval);
+
+hideStimuli();
+
+}
+
+},1000);
+
+}
+
+
+// ESCONDER ESTÍMULOS
+
+function hideStimuli() {
+
+document.getElementById("instruction").textContent =
+"Agora selecione as figuras na ordem apresentada.";
+
+document.getElementById("timer").textContent =
+"Escolha os estímulos que você memorizou.";
+
+renderChoices();
+
+}
+
+
+// EMBARALHAR OPÇÕES
+
+function shuffle(array) {
+
+return [...array].sort(() => Math.random() - 0.5);
+
+}
+
+
+// APRESENTAR OPÇÕES
+
+function renderChoices() {
+
+const area = document.getElementById("stimuli");
+
+area.innerHTML = "";
+
+const distractors = shuffle(
+
+symbols.filter(item => !sequence.includes(item))
+
+).slice(0,3);
+
+const options = shuffle([...sequence,...distractors]);
+
+options.forEach(item => {
+
+const div = document.createElement("div");
+
+div.className = "stimulus choice";
+
+div.textContent = item.icon;
+
+div.title = item.name;
+
+div.onclick = () => selectAnswer(item,div);
+
+area.appendChild(div);
+
+});
+
+}
+
+
+// SELECIONAR RESPOSTA
+
+function selectAnswer(item,element) {
+
+if(answered) return;
+
+if(selectedAnswers.length >= getQuantity()) return;
+
+if(selectedAnswers.includes(item)) return;
+
+selectedAnswers.push(item);
+
+element.classList.add("selected");
+
+document.getElementById("feedback").textContent =
+
+"Figuras selecionadas: " +
+selectedAnswers.length +
+" de " +
+getQuantity();
+
+if(selectedAnswers.length === getQuantity()) {
+
+document.getElementById("submitAnswer").classList.remove("hidden");
+
+}
+
+}
+
+
+// CONFERIR RESPOSTA
+
+function checkAnswer() {
+
+if(answered) return;
+
+answered = true;
+
+let roundPoints = 0;
+
+let roundCorrect = 0;
+
+sequence.forEach((item,index) => {
+
+if(selectedAnswers[index] === item) {
+
+roundPoints += 10;
+
+roundCorrect++;
+
+}
+
+});
+
+points += roundPoints;
+
+if(roundCorrect === getQuantity()) {
+
+correctAnswers++;
+
+}
+
+document.getElementById("points").textContent = points;
+
+document.getElementById("feedback").textContent =
+
+"Você acertou " + roundCorrect +
+" de " + getQuantity() +
+" posições. Pontuação: " + roundPoints;
+
+document.querySelectorAll(".stimulus.choice").forEach(element => {
+
+element.onclick = null;
+
+});
+
+document.getElementById("submitAnswer").classList.add("hidden");
+
+document.getElementById("nextRound").classList.remove("hidden");
+
+document.getElementById("nextRound").textContent =
+
+roundNumber === 5 ? "FINALIZAR" : "PRÓXIMA RODADA";
+
+}
+
+
+// PRÓXIMA RODADA
+
+function nextRound() {
+
+if(roundNumber < 5) {
+
+roundNumber++;
+
+startRound();
+
+} else {
+
+finishGame();
+
+}
+
+}
+
+
+// FINALIZAR
+
+function finishGame() {
+
+clearInterval(timerInterval);
+
+document.getElementById("game").classList.add("hidden");
+
+document.getElementById("result").classList.remove("hidden");
+
+const maxPoints = 5 * getQuantity() * 10;
+
+const percentage = Math.round((points / maxPoints) * 100);
+
+document.getElementById("finalCorrect").textContent =
+correctAnswers + "/5";
+
+document.getElementById("finalPoints").textContent =
+points + "/" + maxPoints;
+
+document.getElementById("percentage").textContent =
+percentage + "%";
+
+let message = "";
+
+if(percentage >= 85) {
+
+message = "Excelente desempenho na atividade!";
+
+} else if(percentage >= 60) {
+
+message = "Bom desempenho. Continue estimulando a memória visual!";
+
+} else {
+
+message = "A atividade pode ser repetida com mediação e adaptação do nível de dificuldade.";
+
+}
+
+document.getElementById("resultMessage").textContent = message;
+
+saveHistory(points,percentage);
+
+}
+
+
+// SALVAR HISTÓRICO
+
+function saveHistory(score,percentage) {
+
+const history = JSON.parse(
+
+localStorage.getItem("integrarHistory") || "[]"
+
+);
+
+const record = {
+
+patient: document.getElementById("patient").value.trim(),
+
+activity: "Memória Visual",
+
+level: level,
+
+score: score,
+
+percentage: percentage,
+
+date: new Date().toLocaleString("pt-BR")
+
+};
+
+history.unshift(record);
+
+localStorage.setItem(
+
+"integrarHistory",
+
+JSON.stringify(history)
+
+);
+
+showHistory();
+
+}
+
+
+// MOSTRAR HISTÓRICO
+
+function showHistory() {
+
+const history = JSON.parse(
+
+localStorage.getItem("integrarHistory") || "[]"
+
+);
+
+const area = document.getElementById("history");
+
+area.innerHTML = "";
+
+if(history.length === 0) {
+
+area.innerHTML = "<p>Nenhum resultado registrado.</p>";
+
+return;
+
+}
+
+history.forEach(item => {
+
+const div = document.createElement("div");
+
+div.className = "history-item";
+
+const title = document.createElement("strong");
+
+title.textContent = item.patient;
+
+const details = document.createElement("div");
+
+details.textContent =
+
+item.activity +
+" | Nível " + item.level +
+" | Pontuação: " + item.score +
+" | Desempenho: " + item.percentage + "%";
+
+const date = document.createElement("small");
+
+date.textContent = item.date;
+
+div.append(title,details,date);
+
+area.appendChild(div);
+
+});
+
+}
+
+
+// LIMPAR HISTÓRICO
+
+function clearHistory() {
+
+if(confirm("Deseja realmente apagar todo o histórico?")) {
+
+localStorage.removeItem("integrarHistory");
+
+showHistory();
+
+}
+
+}
+
+
+// REINICIAR
+
+function restartGame() {
+
+document.getElementById("result").classList.add("hidden");
+
+document.getElementById("game").classList.add("hidden");
+
+}
+
+
+// CARREGAR HISTÓRICO
+
+showHistory();
+
 </script>
+
 </body>
 </html>
