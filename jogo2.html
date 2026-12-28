@@ -1,1 +1,361 @@
-#teste
+<!-- ================================== -->
+<!-- INTEGRAR COGNITIVA - MÓDULO 2 -->
+<!-- ATENÇÃO -->
+<!-- ================================== -->
+
+<style>
+#modulo-atencao {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #f4f7f6;
+    border-radius: 15px;
+    color: #263b3b;
+}
+
+#modulo-atencao h2,
+#modulo-atencao h3 {
+    text-align: center;
+}
+
+#modulo-atencao button,
+#modulo-atencao select,
+#modulo-atencao input {
+    padding: 12px;
+    margin: 6px;
+    border-radius: 8px;
+    border: 1px solid #b8c9c5;
+    font-size: 16px;
+}
+
+#modulo-atencao button {
+    background: #315f59;
+    color: white;
+    cursor: pointer;
+}
+
+#modulo-atencao button:hover {
+    background: #244943;
+}
+
+#modulo-atencao .painel {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+#modulo-atencao .grade {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#modulo-atencao .figura {
+    font-size: 32px;
+    padding: 15px 5px;
+    background: #edf2f0;
+    border: 2px solid #d5e0dc;
+    border-radius: 10px;
+    min-height: 65px;
+}
+
+#modulo-atencao .figura.selecionada {
+    background: #cde5dc;
+    border-color: #315f59;
+}
+
+#modulo-atencao .resultado {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+@media(max-width:600px) {
+    #modulo-atencao .grade {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</style>
+
+<section id="modulo-atencao" style="display:none;">
+
+    <h2>MÓDULO 2 – ATENÇÃO</h2>
+
+    <p style="text-align:center;">
+        Atividades para estimulação das habilidades atencionais.
+    </p>
+
+    <div class="painel">
+
+        <label>Nome do paciente:</label><br>
+
+        <input
+            type="text"
+            id="atencaoPaciente"
+            placeholder="Digite o nome"
+        >
+
+        <br>
+
+        <label>Escolha o nível:</label><br>
+
+        <select id="atencaoNivel">
+            <option value="1">Nível 1 – Fácil</option>
+            <option value="2">Nível 2 – Intermediário</option>
+            <option value="3">Nível 3 – Difícil</option>
+        </select>
+
+    </div>
+
+    <div class="painel">
+
+        <h3>Escolha uma atividade</h3>
+
+        <button onclick="iniciarAtencao('seletiva')">
+            Atenção Seletiva
+        </button>
+
+        <button onclick="iniciarAtencao('sustentada')">
+            Atenção Sustentada
+        </button>
+
+        <button onclick="iniciarAtencao('concentrada')">
+            Atenção Concentrada
+        </button>
+
+    </div>
+
+    <div class="painel" id="atencaoJogo">
+
+        <p>Selecione uma atividade para começar.</p>
+
+    </div>
+
+    <div class="painel">
+
+        <h3>Histórico de resultados</h3>
+
+        <button onclick="mostrarHistoricoAtencao()">
+            Consultar histórico
+        </button>
+
+        <button onclick="limparHistoricoAtencao()">
+            Limpar histórico
+        </button>
+
+        <div id="historicoAtencao"></div>
+
+    </div>
+
+</section>
+
+<script>
+
+const estimulosAtencao = [
+    "★","●","▲","■","◆","♥","★","●","▲",
+    "■","◆","♥","★","●","▲","■","◆","♥",
+    "★","●","▲","■","◆","♥","★","●","▲"
+];
+
+let atividadeAtencao = "";
+let alvoAtencao = "";
+let pontosAtencao = 0;
+let totalAtencao = 0;
+let respondidosAtencao = [];
+
+function iniciarAtencao(tipo) {
+
+    atividadeAtencao = tipo;
+    pontosAtencao = 0;
+    respondidosAtencao = [];
+
+    const nivel = Number(
+        document.getElementById("atencaoNivel").value
+    );
+
+    const quantidade = nivel === 1 ? 3 :
+                       nivel === 2 ? 4 : 5;
+
+    const area = document.getElementById("atencaoJogo");
+
+    const figuras = [...estimulosAtencao]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 15 + nivel * 5);
+
+    if (tipo === "seletiva") {
+        alvoAtencao = "★";
+    } else if (tipo === "sustentada") {
+        alvoAtencao = "●";
+    } else {
+        alvoAtencao = "▲";
+    }
+
+    totalAtencao = figuras.filter(
+        figura => figura === alvoAtencao
+    ).length;
+
+    area.innerHTML = `
+        <h3>${nomeAtividadeAtencao(tipo)}</h3>
+
+        <p>Encontre todas as figuras iguais ao modelo:</p>
+
+        <div style="font-size:50px;">
+            ${alvoAtencao}
+        </div>
+
+        <p>Selecione todas as figuras correspondentes.</p>
+
+        <div class="grade" id="gradeAtencao"></div>
+
+        <button onclick="finalizarAtencao()">
+            Finalizar atividade
+        </button>
+
+        <div id="feedbackAtencao"></div>
+    `;
+
+    const grade = document.getElementById("gradeAtencao");
+
+    figuras.forEach((figura, indice) => {
+
+        const botao = document.createElement("button");
+
+        botao.className = "figura";
+        botao.textContent = figura;
+
+        botao.onclick = function() {
+
+            if (respondidosAtencao.includes(indice)) {
+                return;
+            }
+
+            respondidosAtencao.push(indice);
+
+            if (figura === alvoAtencao) {
+                pontosAtencao++;
+                botao.classList.add("selecionada");
+            } else {
+                botao.style.background = "#f5d8d8";
+            }
+
+            botao.disabled = true;
+
+        };
+
+        grade.appendChild(botao);
+
+    });
+
+}
+
+function nomeAtividadeAtencao(tipo) {
+
+    if (tipo === "seletiva") {
+        return "ATENÇÃO SELETIVA";
+    }
+
+    if (tipo === "sustentada") {
+        return "ATENÇÃO SUSTENTADA";
+    }
+
+    return "ATENÇÃO CONCENTRADA";
+
+}
+
+function finalizarAtencao() {
+
+    const paciente = document
+        .getElementById("atencaoPaciente")
+        .value.trim();
+
+    if (!paciente) {
+        alert("Digite o nome do paciente.");
+        return;
+    }
+
+    if (!atividadeAtencao) {
+        alert("Selecione uma atividade.");
+        return;
+    }
+
+    const percentual = totalAtencao > 0
+        ? Math.round((pontosAtencao / totalAtencao) * 100)
+        : 0;
+
+    const resultado = {
+        paciente: paciente,
+        atividade: nomeAtividadeAtencao(atividadeAtencao),
+        nivel: document.getElementById("atencaoNivel").value,
+        pontos: pontosAtencao,
+        total: totalAtencao,
+        percentual: percentual,
+        data: new Date().toLocaleString("pt-BR")
+    };
+
+    const historico = JSON.parse(
+        localStorage.getItem("historicoModuloAtencao") || "[]"
+    );
+
+    historico.push(resultado);
+
+    localStorage.setItem(
+        "historicoModuloAtencao",
+        JSON.stringify(historico)
+    );
+
+    document.getElementById("feedbackAtencao").innerHTML = `
+        <div class="resultado">
+            Resultado: ${pontosAtencao} de ${totalAtencao}<br>
+            Aproveitamento: ${percentual}%
+        </div>
+        <p>Atividade concluída!</p>
+    `;
+
+}
+
+function mostrarHistoricoAtencao() {
+
+    const historico = JSON.parse(
+        localStorage.getItem("historicoModuloAtencao") || "[]"
+    );
+
+    const area = document.getElementById("historicoAtencao");
+
+    if (historico.length === 0) {
+        area.innerHTML = "<p>Nenhum resultado registrado.</p>";
+        return;
+    }
+
+    area.innerHTML = historico.map(item => `
+        <div style="border-bottom:1px solid #ccc;padding:10px;">
+            <strong>${item.paciente}</strong><br>
+            ${item.atividade}<br>
+            Nível: ${item.nivel}<br>
+            Pontuação: ${item.pontos}/${item.total}<br>
+            Aproveitamento: ${item.percentual}%<br>
+            Data: ${item.data}
+        </div>
+    `).join("");
+
+}
+
+function limparHistoricoAtencao() {
+
+    if (confirm("Deseja apagar todo o histórico de atenção?")) {
+
+        localStorage.removeItem("historicoModuloAtencao");
+
+        document.getElementById("historicoAtencao").innerHTML =
+            "<p>Histórico apagado.</p>";
+
+    }
+
+}
+
+</script>
+
+<!-- FIM DO MÓDULO 2 -->
